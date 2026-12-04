@@ -26,6 +26,12 @@ VITE_DEV_PROXY_TARGET=http://localhost:8000
 
 `VITE_API_URL` puede apuntar a un prefijo de API accesible desde el navegador; déjalo vacío para usar `/api/v1`. No guardes secretos en variables `VITE_*`.
 
+## Despliegue estático
+
+Para desplegar en Railway con Nixpacks, configura `VITE_API_URL` durante el build con la URL HTTPS completa de la API, incluido una sola vez el prefijo `/api/v1` (por ejemplo, `https://api.example.com/api/v1`). Las rutas del cliente se agregan a ese prefijo. `withCredentials` está habilitado para la sesión web basada en cookies; el gateway de API debe permitir el origen HTTPS del sitio con credenciales.
+
+Nixpacks sirve `dist/` con `serve -s`, que devuelve `index.html` para las rutas de la SPA. `public/_redirects` proporciona la misma regla en plataformas estáticas compatibles.
+
 ## Comprobaciones
 
 ```bash

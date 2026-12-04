@@ -4,7 +4,10 @@ import axios, {
   type InternalAxiosRequestConfig,
 } from "axios";
 
-const apiBaseUrl = import.meta.env.VITE_API_URL || "/api/v1";
+const apiBaseUrl = (import.meta.env.VITE_API_URL?.trim() || "/api/v1").replace(
+  /\/+$/,
+  "",
+);
 const refreshLockName = "filacero-web-session-refresh";
 
 type RefreshResponse = {
